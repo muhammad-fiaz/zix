@@ -14,6 +14,7 @@
 <a href="https://muhammad-fiaz.github.io/zix/api/index">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/zix/guide/getting-started">Quick Start</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -24,7 +25,7 @@ Zix is a modern web framework for the Zig programming language. It provides a fa
 > [!NOTE]
 > Zix is a work in progress and Docs are not yet ready but you can use `zig build docs` to generate docs.
 
-**⭐️ If you love `zix`, make sure to give it a star! ⭐️**
+** If you love `zix`, make sure to give it a star! **
 
 ## Quick Start
 
@@ -40,8 +41,8 @@ Then in your `build.zig`:
 
 ```zig
 const zix_dep = b.dependency("zix", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("zix", zix_dep.module("zix"));
 ```
@@ -53,31 +54,31 @@ const std = @import("std");
 const zix = @import("zix");
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    var app = try zix.createApp(allocator, .{
-        .port = 3000,
-    });
-    defer {
-        app.deinit();
-        allocator.destroy(app);
-    }
+ var app = try zix.createApp(allocator, .{
+ .port = 3000,
+ });
+ defer {
+ app.deinit();
+ allocator.destroy(app);
+ }
 
-    try app.get("/", struct {
-        fn handler(ctx: *zix.Context) !void {
-            try ctx.text("Hello, World!");
-        }
-    }.handler);
+ try app.get("/", struct {
+ fn handler(ctx: *zix.Context) !void {
+ try ctx.text("Hello, World!");
+ }
+ }.handler);
 
-    try app.get("/json", struct {
-        fn handler(ctx: *zix.Context) !void {
-            try ctx.json(.{ .message = "Hello!", .framework = "Zix" });
-        }
-    }.handler);
+ try app.get("/json", struct {
+ fn handler(ctx: *zix.Context) !void {
+ try ctx.json(.{ .message = "Hello!", .framework = "Zix" });
+ }
+ }.handler);
 
-    try app.run();
+ try app.run();
 }
 ```
 
@@ -87,16 +88,16 @@ All configuration is centralized in a single `Config` struct:
 
 ```zig
 var app = try zix.createApp(allocator, .{
-    .address = "0.0.0.0",
-    .port = 8080,
-    .enable_logging = true,
-    .enable_security_headers = true,
-    .cors_enabled = true,
-    .cors_allow_origin = "*",
-    .template_dir = "templates",
-    .static_dir = "public",
-    .static_mount_path = "/static",
-    .debug_mode = true,
+ .address = "0.0.0.0",
+ .port = 8080,
+ .enable_logging = true,
+ .enable_security_headers = true,
+ .cors_enabled = true,
+ .cors_allow_origin = "*",
+ .template_dir = "templates",
+ .static_dir = "public",
+ .static_mount_path = "/static",
+ .debug_mode = true,
 });
 ```
 
@@ -112,19 +113,19 @@ try app.delete("/users/:id", deleteUser);
 
 // Route parameters
 try app.get("/users/:id", struct {
-    fn handler(ctx: *zix.Context) !void {
-        const id = ctx.param("id") orelse "unknown";
-        try ctx.json(.{ .user_id = id });
-    }
+ fn handler(ctx: *zix.Context) !void {
+ const id = ctx.param("id") orelse "unknown";
+ try ctx.json(.{ .user_id = id });
+ }
 }.handler);
 
 // Query parameters
 try app.get("/search", struct {
-    fn handler(ctx: *zix.Context) !void {
-        const query = try ctx.query("q") orelse "";
-        const page = try ctx.query("page") orelse "1";
-        try ctx.json(.{ .query = query, .page = page });
-    }
+ fn handler(ctx: *zix.Context) !void {
+ const query = try ctx.query("q") orelse "";
+ const page = try ctx.query("page") orelse "1";
+ try ctx.json(.{ .query = query, .page = page });
+ }
 }.handler);
 ```
 
@@ -138,15 +139,15 @@ try app.use(zix.middleware.recovery());
 
 // Custom middleware
 const authMiddleware = struct {
-    fn check(ctx: *zix.Context, next: zix.NextFn) !void {
-        const token = ctx.header("Authorization");
-        if (token == null) {
-            try ctx.unauthorized();
-            ctx.abort();
-            return;
-        }
-        try next(ctx);
-    }
+ fn check(ctx: *zix.Context, next: zix.NextFn) !void {
+ const token = ctx.header("Authorization");
+ if (token == null) {
+ try ctx.unauthorized();
+ ctx.abort();
+ return;
+ }
+ try next(ctx);
+ }
 }.check;
 
 try app.use(authMiddleware);
@@ -176,10 +177,10 @@ try ctx.json(.{ .created = true });
 
 // Cookies
 try ctx.setCookie(.{
-    .name = "session",
-    .value = "abc123",
-    .max_age = 3600,
-    .http_only = true,
+ .name = "session",
+ .value = "abc123",
+ .max_age = 3600,
+ .http_only = true,
 });
 ```
 
@@ -189,8 +190,8 @@ Plug in your own logging backend:
 
 ```zig
 fn myLogger(level: zix.Level, message: []const u8, timestamp: i64) void {
-    // Send to your logging service
-    std.debug.print("[{s}] {s}\n", .{ level.toString(), message });
+ // Send to your logging service
+ std.debug.print("[{s}] {s}\n", .{ level.toString(), message });
 }
 
 app.setExternalLogger(myLogger);
@@ -212,12 +213,12 @@ Files in `public/` will be served at `/assets/`:
 app.enableTemplates();
 
 try app.get("/", struct {
-    fn handler(ctx: *zix.Context) !void {
-        try ctx.render("index.html", .{
-            .title = "Welcome",
-            .user = "Alice",
-        });
-    }
+ fn handler(ctx: *zix.Context) !void {
+ try ctx.render("index.html", .{
+ .title = "Welcome",
+ .user = "Alice",
+ });
+ }
 }.handler);
 ```
 
@@ -225,10 +226,10 @@ Template syntax:
 ```html
 <h1>{{ title }}</h1>
 {% if user %}
-  <p>Hello, {{ user }}!</p>
+ <p>Hello, {{ user }}!</p>
 {% endif %}
 {% for item in items %}
-  <li>{{ item }}</li>
+ <li>{{ item }}</li>
 {% endfor %}
 ```
 
@@ -237,18 +238,18 @@ Template syntax:
 ```zig
 // Custom 404 handler
 app.notFound(struct {
-    fn handler(ctx: *zix.Context) !void {
-        _ = ctx.status(404);
-        try ctx.json(.{ .error = "Resource not found" });
-    }
+ fn handler(ctx: *zix.Context) !void {
+ _ = ctx.status(404);
+ try ctx.json(.{ .error = "Resource not found" });
+ }
 }.handler);
 
 // Custom error handler for specific errors
 try app.errorHandler("MyError", struct {
-    fn handler(ctx: *zix.Context, err: anyerror) anyerror!void {
-        _ = err;
-        try ctx.status(500).json(.{ .error = "A custom error occurred" });
-    }
+ fn handler(ctx: *zix.Context, err: anyerror) anyerror!void {
+ _ = err;
+ try ctx.status(500).json(.{ .error = "A custom error occurred" });
+ }
 }.handler);
 ```
 
@@ -279,3 +280,7 @@ This project is licensed under the Apache-2.0 License. See the [LICENSE](LICENSE
 ## Contributing
 
 Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
