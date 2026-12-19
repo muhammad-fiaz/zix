@@ -6,6 +6,7 @@
 <a href="https://github.com/muhammad-fiaz/zix/issues"><img src="https://img.shields.io/github/issues/muhammad-fiaz/zix" alt="GitHub issues"></a>
 <a href="https://github.com/muhammad-fiaz/zix/pulls"><img src="https://img.shields.io/github/issues-pr/muhammad-fiaz/zix" alt="GitHub pull requests"></a>
 <a href="https://github.com/muhammad-fiaz/zix/blob/main/LICENSE"><img src="https://img.shields.io/github/license/muhammad-fiaz/zix" alt="License"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 <a href="https://github.com/muhammad-fiaz/zix/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/zix/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 
 <p><em>A fast, modern web framework for Zig.</em></p>
@@ -14,7 +15,6 @@
 <a href="https://muhammad-fiaz.github.io/zix/api/index">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/zix/guide/getting-started">Quick Start</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
